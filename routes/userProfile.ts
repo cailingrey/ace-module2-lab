@@ -55,8 +55,8 @@ export function getUserProfile () {
       req.app.locals.abused_ssti_bug = true
       const code = username?.substring(2, username.length - 1)
       try {
-        if (!code) {
-          throw new Error('Username is null')
+        if (!code || !/^[0-9+\-*/%()\s.]+$/.test(code)) {
+          throw new Error('Invalid expression')
         }
         username = eval(code) // eslint-disable-line no-eval
       } catch (err) {
